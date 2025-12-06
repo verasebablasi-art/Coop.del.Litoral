@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apícola Santa Fe - Soluciones para Apicultores</title>
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fffdf7;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* HEADER Y NAVEGACIÓN */
+        header {
+            background-color: #f8f0d7;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d4a017;
+        }
+        
+        .logo span {
+            color: #8a6d3b;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #5c4a1e;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        
+        .nav-links a:hover {
+            background-color: #d4a017;
+            color: white;
+        }
+        
+        .nav-links a.active {
+            background-color: #8a6d3b;
+            color: white;
+        }
+        
+        /* SECCIÓN HERO */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(apiary-1867537);
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(92, 74, 30, 0.7);
+            border-radius: 10px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #d4a017;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #d4a017;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: #d4a017;
+        }
+        
+        /* SECCIÓN HOME CONTENT */
+        .home-content {
+            padding: 80px 0;
+        }
+        
+        .mission-section {
+            background-color: #fcf9f0;
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #8a6d3b;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #d4a017;
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #d4a017;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card h3 {
+            color: #8a6d3b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .service-card ul {
+            padding-left: 20px;
+        }
+        
+        .service-card li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .service-card li::before {
+            content: "•";
+            color: #d4a017;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .quote-section {
+            text-align: center;
+            padding: 60px 0;
+            background-color: #5c4a1e;
+            color: #f8f0d7;
+            margin: 50px 0;
+        }
+        
+        .quote-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quote-text span {
+            color: #d4a017;
+            font-weight: bold;
+        }
+        
+        /* SECCIONES TEMPORALES */
+        .section-placeholder {
+            padding: 100px 0;
+            text-align: center;
+            background-color: #f8f0d7;
+        }
+        
+        .placeholder-title {
+            font-size: 2rem;
+            color: #8a6d3b;
+            margin-bottom: 20px;
+        }
+        
+        .placeholder-text {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #5c4a1e;
+            color: #f8f0d7;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f8f0d7;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links h3,
+        .footer-newsletter h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after,
+        .footer-newsletter h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #d4a017;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #f0d9a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #d4a017;
+        }
+        
+        .footer-newsletter form {
+            display: flex;
+        }
+        
+        .footer-newsletter input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .footer-newsletter button {
+            background-color: #d4a017;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .footer-newsletter button:hover {
+            background-color: #b38915;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* DISEÑO RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.0rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .quote-text {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER CON NAVEGACIÓN -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Apícola<span>SantaFe</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                    <li><a href="#venta-insumos">Venta de Insumos</a></li>
+                    <li><a href="#noticias">Noticias del Sector</a></li>
+                    <li><a href="#capacitacion">Capacitación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HOME/HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Soluciones Integrales para Apicultores</h1>
+            <p>Centro logístico especializado en la calidad de miel en Santa Fe</p>
+            <a href="#servicios" class="btn">Conozca nuestros servicios</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTENIDO HOME -->
+    <section class="home-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Misión</h2>
+            </div>
+            
+            <div class="mission-section">
+                <div class="container">
+                    <p style="font-size: 1.2rem; text-align: center; margin-bottom: 30px;">
+                        "Desde nuestro centro logístico en el corazón de la calidad de miel de la provincia de Santa Fe brindamos soluciones a nuestros apicultores asociados con un objetivo: incrementar y mejorar la calidad de la producción de miel"
+                    </p>
+                </div>
+            </div>
+            
+            <div id="servicios" class="section-title">
+                <h2>Nuestros Servicios Destacados</h2>
+            </div>
+            
+            <div class="services-container">
+                <div class="service-card">
+                    <h3>Exportación y Provisión</h3>
+                    <ul>
+                        <li>Exportación de abejas reina a distintos destinos</li>
+                        <li>Provisión de abejas reina con la mejor genética y capacidad productiva</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Operaciones Apícolas</h3>
+                    <ul>
+                        <li>Canje de insumos por miel</li>
+                        <li>Procedimiento de extracción siguiendo los estándares de Senasa</li>
+                        <li>Conformación de grupos de trabajo apícola, agregando valor a la producción</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Comercialización y Mercados</h3>
+                    <ul>
+                        <li>Garantía de transparencia en comercialización: lacrado de muestras para posterior cotejo</li>
+                        <li>Gestión permanente de apertura de nuevos mercados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE FRASE -->
+    <div class="quote-section">
+        <div class="container">
+            <p class="quote-text">"Diseñe con nosotros la ecuación ganadora <br> porque <span>cuando la colmena prospera, todos cosechamos miel más dulce</span>"</p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN QUIENES SOMOS (TEMPORAL) -->
+    <section id="quienes-somos" class="section-placeholder">
+        <div class="container">
+            <h2 class="placeholder-title">Quiénes Somos</h2>
+            <p class="placeholder-text">Contenido en desarrollo. Próximamente información detallada sobre nuestra historia, valores y equipo.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN VENTA DE INSUMOS (TEMPORAL) -->
+    <section id="venta-insumos" class="section-placeholder" style="background-color: #f0e9d5;">
+        <div class="container">
+            <h2 class="placeholder-title">Venta de Insumos</h2>
+            <p class="placeholder-text">Sección en preparación. Pronto encontrará aquí nuestro catálogo completo de insumos apícolas.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN NOTICIAS (TEMPORAL) -->
+    <section id="noticias" class="section-placeholder">
+        <div class="container">
+            <h2 class="placeholder-title">Noticias del Sector</h2>
+            <p class="placeholder-text">Espacio reservado para las últimas novedades, tendencias y actualizaciones del mundo apícola.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CAPACITACIÓN (TEMPORAL) -->
+    <section id="capacitacion" class="section-placeholder" style="background-color: #f0e9d5;">
+        <div class="container">
+            <h2 class="placeholder-title">Capacitación y Formación</h2>
+            <p class="placeholder-text">Próximamente información sobre nuestros programas de formación, talleres y recursos educativos para apicultores.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO (TEMPORAL) -->
+    <section id="contacto" class="section-placeholder">
+        <div class="container">
+            <h2 class="placeholder-title">Contacto</h2>
+            <p class="placeholder-text">Sección en desarrollo. Pronto podrá contactarnos directamente a través de este espacio.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Apícola Santa Fe</div>
+                    <p>Centro logístico especializado en calidad de miel. Santa Fe, Argentina.</p>
+                    <p>Comprometidos con el desarrollo apícola regional.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Secciones</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                        <li><a href="#venta-insumos">Venta de Insumos</a></li>
+                        <li><a href="#noticias">Noticias del Sector</a></li>
+                        <li><a href="#capacitacion">Capacitación</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h3>Suscríbete a Nuestro Boletín</h3>
+                    <p>Recibe actualizaciones y noticias del sector apícola.</p>
+                    <form>
+                        <input type="email" placeholder="Tu correo electrónico">
+                        <button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Apícola Santa Fe. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Actualizar clase activa
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Cambiar clase activa al hacer scroll
+        window.addEventListener('scroll', function() {
+            let sections = document.querySelectorAll('section, .section-placeholder');
+            let navLinks = document.querySelectorAll('.nav-links a');
+            
+            sections.forEach(sec => {
+                let top = window.scrollY;
+                let offset = sec.offsetTop - 100;
+                let height = sec.offsetHeight;
+                let id = sec.getAttribute('id');
+                
+                if(top >= offset && top < offset + height) {
+                    navLinks.forEach(links => {
+                        links.classList.remove('active');
+                        if(links.getAttribute('href') === '#' + id) {
+                            links.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Menú móvil (funcionalidad básica)
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+    </script>
+</body>
+</html>
